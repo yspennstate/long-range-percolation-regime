@@ -1,0 +1,472 @@
+{
+  "labels": {
+    "e:CL": [
+      "1.2",
+      "2",
+      "equation.1.2"
+    ],
+    "par:arm": [
+      "4",
+      "6",
+      "section*.10"
+    ],
+    "par:barrier": [
+      "3",
+      "4",
+      "section*.7"
+    ],
+    "par:boundary": [
+      "3",
+      "5",
+      "section*.8"
+    ],
+    "par:compare": [
+      "4",
+      "6",
+      "section*.11"
+    ],
+    "par:coupling": [
+      "2",
+      "3",
+      "section*.4"
+    ],
+    "par:edges": [
+      "4",
+      "9",
+      "section*.16"
+    ],
+    "par:ineq": [
+      "3",
+      "4",
+      "section*.6"
+    ],
+    "par:known": [
+      "2",
+      "4",
+      "section*.5"
+    ],
+    "par:model": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "par:onearm": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "par:proofcl": [
+      "4",
+      "8",
+      "section*.14"
+    ],
+    "par:proofcor": [
+      "4",
+      "9",
+      "section*.17"
+    ],
+    "par:proofhd": [
+      "4",
+      "8",
+      "section*.15"
+    ],
+    "par:prooftwo": [
+      "3",
+      "6",
+      "section*.9"
+    ],
+    "par:second": [
+      "4",
+      "8",
+      "section*.13"
+    ],
+    "s:arm": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "s:equiv": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "s:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s:setting": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "dd7554da310985a995c1817bf385258972a1027b183ccacaecba1d299dd603fc",
+  "review": {
+    "items": {
+      "64:e^{-a\\varrho/u}@s:equiv": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:B^2": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:B_\\Delta": {
+        "reason": "The listed lattice ball with radius Delta",
+        "row": 0
+      },
+      "70:B_{Br}": {
+        "reason": "The listed lattice ball with radius B times r",
+        "row": 0
+      },
+      "70:J'": {
+        "reason": "The derivative of the listed kernel J, usual notation",
+        "row": 0
+      },
+      "70:J_s": {
+        "reason": "The listed cut-off kernel at the cut-off s",
+        "row": 0
+      },
+      "70:K_\\sigma": {
+        "reason": "The listed cut-off cluster at the second cut-off",
+        "row": 0
+      },
+      "70:M_\\bc": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "The usual big order symbol for error terms",
+        "row": 0
+      },
+      "70:R^\\alpha": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:R^{-\\alpha/2}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:R^{-\\alpha}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:R^{-b}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:\\E_{\\bc,r}": {
+        "reason": "The listed cut-off expectation at the critical value",
+        "row": 0
+      },
+      "70:\\E_{\\beta,s}": {
+        "reason": "The listed cut-off expectation at the cut-off s",
+        "row": 0
+      },
+      "70:\\Pb_\\bc": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:\\Z^d": {
+        "reason": "The integer lattice, used with its usual meaning",
+        "row": 0
+      },
+      "70:\\abs": {
+        "reason": "Bars for absolute value or size of a set, usual meaning",
+        "row": 0
+      },
+      "70:\\delta_r": {
+        "reason": "The listed error term evaluated at the point r",
+        "row": 0
+      },
+      "70:\\eta": {
+        "reason": "Small local number giving an interval just below r one",
+        "row": 0
+      },
+      "70:\\mathbbR^d": {
+        "reason": "Euclidean space, used with its usual meaning",
+        "row": 0
+      },
+      "70:\\omega_s": {
+        "reason": "The listed coupled configuration at the cut-off s",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "The circle constant, used with its usual meaning",
+        "row": 0
+      },
+      "70:\\pi_\\bc": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:\\tau_{r_0}": {
+        "reason": "The listed cut-off two-point function at cut-off r zero",
+        "row": 0
+      },
+      "70:\\varrho^{\\alpha-d}": {
+        "reason": "A power of the local distance, nothing new",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "Euler's number in exponentials, or one edge where the text says so",
+        "row": 0
+      },
+      "70:e^L": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^a": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-L}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-\\E[\\Lambda\\midS]}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-\\Lambda}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-a(\\logR)^2}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-a\\Delta/s^\\gamma}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-a\\varrho/(2r)}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-a\\varrho/(2u)}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-av/2}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-c\\nrmx/r}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-c\\varrho/r}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-c\\varrho}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-c_r\\nrmx}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-h_\\beta(R+\\Delta)\\absS}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-t\\absK}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-t\\absS}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-t}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-u}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{-v}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{aB}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmx/r^\\gamma}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmx/r}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmx/s}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmx}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmy/r_0^\\gamma}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\nrmy/u}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{a\\varrho/u}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:e^{at}": {
+        "reason": "An exponential built from listed quantities, nothing new",
+        "row": 0
+      },
+      "70:h": {
+        "reason": "Name of the decay function inside one quoted bound",
+        "row": 0
+      },
+      "70:h_\\bc": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "Index inside the title of a cited paper",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "Index inside the title of a cited paper",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "An integer size variable in the volume tail",
+        "row": 0
+      },
+      "70:n^\\alpha": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:n^{-(d-\\alpha)/(2d+\\alpha)}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:n^{-1/2}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:n^{-\\theta}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "The usual little order symbol for error terms",
+        "row": 0
+      },
+      "70:p_{\\bc,s}": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:q_\\bc": {
+        "reason": "The listed object taken at the critical value",
+        "row": 0
+      },
+      "70:r^\\alpha": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:r^\\gamma": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:r^d": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:r^{-\\alpha}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:r_0^{-\\alpha}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:s^\\alpha": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:t^\\theta": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:target-row-10@par:boundary": {
+        "reason": "Introduced in the proof of the lemma that starts at this anchor",
+        "row": 10
+      },
+      "70:target-row-12@par:compare": {
+        "reason": "Introduced in the proof of the lemma that starts at this anchor",
+        "row": 12
+      },
+      "70:target-row-13@par:second": {
+        "reason": "Introduced in the statement of the lemma that starts at this anchor",
+        "row": 13
+      },
+      "70:target-row-1@par:model": {
+        "reason": "These symbols enter just after this anchor, in the displays of the same paragraphs",
+        "row": 1
+      },
+      "70:target-row-2@par:model": {
+        "reason": "These symbols enter just after this anchor, in the displays of the same paragraphs",
+        "row": 2
+      },
+      "70:target-row-3@e:CL": {
+        "reason": "B and epsilon enter in the weak condition just after this display",
+        "row": 3
+      },
+      "70:target-row-4@par:onearm": {
+        "reason": "The lower density and constants enter in the theorem and corollary after this passage",
+        "row": 4
+      },
+      "70:target-row-6@par:known": {
+        "reason": "These constants appear in the third fact of this same passage",
+        "row": 6
+      },
+      "70:target-row-8@par:barrier": {
+        "reason": "All are introduced in the barrier lemma and its proof starting here",
+        "row": 8
+      },
+      "70:u^{-d-\\alpha-1}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:u^{\\alpha-d-1}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:w'": {
+        "reason": "Label in the figure for a second exit endpoint",
+        "row": 0
+      },
+      "70:x^{\\alpha-d}": {
+        "reason": "A power of a listed quantity, nothing new",
+        "row": 0
+      },
+      "70:y_2^2": {
+        "reason": "The square of the listed Euclidean norm of y",
+        "row": 0
+      },
+      "70:z": {
+        "reason": "A summation variable over the nonzero lattice points",
+        "row": 0
+      }
+    },
+    "source": "02fa429170a71ab04fb54dccc87140fef138693e55d3e0c9bf3ad5e3900e6f37"
+  },
+  "source": "02fa429170a71ab04fb54dccc87140fef138693e55d3e0c9bf3ad5e3900e6f37",
+  "version": "1.0"
+}

@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The effectively long-range regime of critical long-range percolation: equivalent conditions and one-arm asymptotics},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lr}{\leftrightarrow}
+\newcommand{\bc}{\beta_c}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The effectively long-range regime of critical long-range percolation: equivalent conditions and one-arm asymptotics}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider critical long-range Bernoulli percolation on $\Z^d$, with kernel of order $\nrm x^{-d-\alpha}$, and the model cut off at length $r$. Hutchcroft calls the regime effectively long-range when the correlation length of the cut-off model is $O(r)$, and asked for equivalent descriptions of it. We prove that this condition is equivalent to his weak correlation length condition, to a single moment bound, to tightness of a uniform point of the cluster on the scale $r$, and to a uniform exponential moment on that scale. The cut-off two-point function is then at most $C\nrm x^{\alpha-d}e^{-c\nrm x/r}$. We also show that in this regime, and in high effective dimension for $\alpha<4$, the probability that the cluster of the origin reaches distance $R$ is asymptotic to the probability that it sends an edge longer than $R$.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+We prove that in critical long-range percolation the effectively long-range regime can be recognised from the position of a single point of the cluster, and that there the cluster reaches a large distance $R$ essentially by sending out one long edge.
+
+\leavevmode\hypertarget{def:model}{}\phantomsection\label{par:model}%
+Let $d\ge1$, let $\nrm\cdot$ be a norm on $\mathbb R^d$ whose unit ball has Lebesgue measure one, and let $B_r=\{x\in\Z^d:\nrm x\le r\}$. Let $\alpha>0$ and let $J:(0,\infty)\to(0,\infty)$ be a decreasing differentiable function with $J(u)\to0$, such that
+\begin{equation}\label{e:kernel}
+\abs{J'(u)}=(1+\delta_u)\,u^{-d-\alpha-1},\qquad \delta_u\to0,\qquad\int_{u_0}^\infty\abs{\delta_u}\frac{du}{u}<\infty
+\end{equation}
+for some $u_0$. Each pair $\{x,y\}$ of distinct points of $\Z^d$ is joined by an open edge with probability $1-e^{-\beta J(\nrm{x-y})}$, independently of the other pairs. We write $K$ for the cluster of the origin, $\Pb_\beta$ and $\E_\beta$ for the law and the expectation, and $\bc$ for the critical value of $\beta$. We assume $0<\bc<\infty$, which holds for $d\ge2$, and for $d=1$ when $\alpha\le1$ \cite{Hu1,Sch,NS}. Hutchcroft studies these models through the cut-off kernel
+\[
+J_r(u)=\int_u^r\abs{J'(s)}\,ds\quad(u\le r),\qquad J_r(u)=0\quad(u>r),
+\]
+whose law at parameter $\beta$ we denote by $\Pb_{\beta,r}$. Put
+\[
+\tau(x,y)=\Pb_{\bc}(x\lr y),\quad\tau_r(x,y)=\Pb_{\bc,r}(x\lr y),\quad\chi_r=\E_{\bc,r}\abs K,\quad\mu_r(x)=\frac{\tau_r(0,x)}{\chi_r},
+\]
+so that $\mu_r$ is a probability measure on $\Z^d$, the law of a uniform point of $K$ under the size-biased cut-off model.
+
+Following Sak's analysis of long-range ferromagnets \cite{Sak}, one expects the critical two-point function to behave like $\nrm{x-y}^{\alpha-d}$ when the long-range edges dominate the critical behaviour. Hutchcroft's series \cite{Hu1,Hu2,Hu3}, surveyed in \cite{HuS}, proves this and much more under the \emph{correlation length condition}
+\begin{equation}\label{e:CL}
+\text{(CL)}\qquad\text{for every }p>0,\qquad\xi_p(r)=\Big(\sum_x\mu_r(x)\nrm x_2^p\Big)^{1/p}\le C_pr\quad(r\ge1),
+\end{equation}
+where $\nrm\cdot_2$ is the Euclidean norm \cite[Definition II.1.3]{Hu2}. The condition (CL$_p$) asks for this bound for one given $p$ \cite[Definition II.2.2]{Hu2}. The \emph{weak correlation length condition} (wCL) of \cite[Definition II.4.1]{Hu2} asks that for every $\varepsilon>0$ there is $B$ with $\E_{\bc,r}\abs K^p\le(1+\varepsilon)\E_{\bc,r}\abs{K\cap B_{Br}}^p$ for all $r\ge1$ and $p=1,2,3,4$. Hutchcroft remarks that it is an interesting problem to find equivalent characterisations of (CL), ideally leading to theorems that separate the long-range and short-range regimes \cite[Remark II.1.6]{Hu2}, and the survey records this as an important open problem \cite[Section 4]{HuS}. He proved that (CL) is equivalent to a bound $\tau_r(x,y)\le C\nrm{x-y}^{\alpha-d}h(\nrm{x-y}/r)$ with $h$ decreasing faster than any power \cite[Theorem II.1.7]{Hu2}.
+
+\leavevmode\hypertarget{def:main}{}\phantomsection\label{par:main}%
+\begin{theorem}\label{t:equiv}
+The following conditions are equivalent.
+\begin{enumerate}
+\item (CL).
+\item \textup{(CL}$_p$\textup{)} for some $p>0$.
+\item \textup{(wCL)}.
+\item For every $\varepsilon>0$ there is $B$ such that $\mu_r(\Z^d\setminus B_{Br})\le\varepsilon$ for all $r\ge1$.
+\item There are $a>0$ and $C$ such that $\sum_x\mu_r(x)\,e^{a\nrm x/r}\le C$ for all $r\ge1$.
+\end{enumerate}
+Each of them implies $\alpha<d$.
+\end{theorem}
+
+Condition (4) asks only that a uniform point of the cluster lies within a bounded multiple of $r$ with probability close to one, uniformly in $r$, and (5) says that the distance of this point, measured in units of $r$, then has a uniform exponential tail.
+
+\begin{theorem}\label{t:two}
+If the conditions of Theorem~\ref{t:equiv} hold, there are $c>0$ and $C$ such that
+\[
+\tau_r(0,x)\le C\,\nrm x^{\alpha-d}\,e^{-c\nrm x/r}\qquad(r\ge1,\ x\ne0).
+\]
+\end{theorem}
+
+Thus one may take $h$ exponential in the characterisation of \cite[Theorem II.1.7]{Hu2}.
+
+\leavevmode\hypertarget{def:onearm}{}\phantomsection\label{par:onearm}%
+Our last result concerns the one-arm probability $\pi_\beta(R)=\Pb_\beta(\max_{x\in K}\nrm x>R)$. Let
+\[
+M_\beta(t)=\E_\beta\big[1-e^{-t\abs K}\big],\qquad h_\beta(R)=\beta\sum_{\nrm x>R}J(\nrm x),
+\]
+so that $M_\beta(h_\beta(R))$ is the probability that an independent set of edges longer than $R$, one family at each vertex, meets the cluster. The high-dimensional hypotheses of \cite[Section I.1.3]{Hu1}, denoted (HD), are: $d>3\alpha$; or $d>6$ and $\tau(x,y)\le C\nrm{x-y}^{2-d}$; or $d=6$, $\alpha=2$ and $\tau(x,y)\le C\nrm{x-y}^{-4}/\log\nrm{x-y}$ when $\nrm{x-y}\ge2$.
+
+\begin{theorem}\label{t:arm}
+Suppose that \textup{(CL)} holds, or that \textup{(HD)} holds and $\alpha<4$, and let $\beta_0\in(0,\bc]$. Then, uniformly in $\beta\in[\beta_0,\bc]$,
+\begin{equation}\label{e:arm}
+\pi_\beta(R)=(1+o(1))\,M_\beta(h_\beta(R))\qquad(R\to\infty).
+\end{equation}
+The same asymptotics hold for the probability that $K$ contains an open edge $\{v,w\}$ with $\nrm{v-w}>R$.
+\end{theorem}
+
+\begin{corollary}\label{c:arm}
+In what follows $\sim$ means that the ratio of the two sides tends to one, and the constants implicit in $O(\cdot)$ depend only on $d$ and the kernel. The critical one-arm probability satisfies the following as $R\to\infty$.
+\begin{enumerate}
+\item If $d<3\alpha$ and \textup{(CL)} holds, then $\pi_{\bc}(R)$ is of order $R^{-\alpha(d-\alpha)/(d+\alpha)}$.
+\item If $d=3\alpha<6$, and $c_1$ is the constant with $\Pb_{\bc}(\abs K\ge n)\sim c_1(\log n)^{1/4}n^{-1/2}$ \cite[Theorem III.1.2]{Hu3}, then
+\[
+\pi_{\bc}(R)\sim c_1\sqrt{\frac{\pi\bc d}{\alpha(d+\alpha)}}\;R^{-\alpha/2}(\alpha\log R)^{1/4}.
+\]
+\item If \textup{(HD)} holds, $\alpha<4$, and $A$ is the constant of \cite[Theorem I.1.6]{Hu1}, then
+\[
+\pi_{\bc}(R)\sim\sqrt{\frac{2\alpha d}{\bc A(d+\alpha)}}\;R^{-\alpha/2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+Hutchcroft proved that (CL) holds when $\alpha<1$ and, for $d\ge3\alpha$, exactly when $\alpha<2$ \cite[Theorem II.1.5 and Corollary II.1.4]{Hu2}, \cite[Theorem 4.6]{HuS}. Part (1) therefore applies without further assumption when $d\in\{1,2\}$ and $d/3<\alpha<1$; for $d=1$ and $\alpha=1/2$ the one-arm probability is of order $R^{-1/6}$. Part (2) includes $d=3$, $\alpha=1$. Part (3) includes values $2\le\alpha<4$, for which (CL) fails. The order of the one-arm probability in high effective dimension was obtained by Hulshof, who showed that the exponent is $\min\{4,\alpha\}/2$ in his setting \cite{Hul}; in particular \eqref{e:arm} cannot persist there for $\alpha>4$. For nearest-neighbour percolation in high dimensions the exponent is $2$ \cite{KN}. Lace expansion methods give the two-point function of spread-out long-range models in high dimensions \cite{HHS,CS}, and for $\alpha<1$ pointwise two-point bounds are in \cite{BB,Hut25}.
+
+The proof of the step from (4) to (5) is a barrier argument: the rows of the two-point function, weighted by an exponential on the scale $r$, satisfy a differential inequality in $\log r$ with a damping term that is large when much of the weight sits far away, and tightness prevents the rows from crossing a fixed level. For Theorem~\ref{t:arm} the cluster is compared with the cluster for a cut-off $s$ much smaller than $R$. The idea is that the latter stays within distance $o(R)$ of the origin except with very small probability, so that a cluster which reaches distance $R$ almost always does so through one edge of length close to $R$ or larger.
+
+\section{Known estimates}\label{s:setting}
+
+\leavevmode\hypertarget{def:coupling}{}\phantomsection\label{par:coupling}%
+We use the following coupling. To each pair $e=\{x,y\}$ attach a Poisson process on $[\nrm{x-y},\infty)$ with intensity $\beta\abs{J'(s)}\,ds$. The edge is open in the cut-off configuration $\omega_r$ if the process has a point in $[\nrm{x-y},r]$, and open in the full configuration $\omega$ if it has any point. Then $\omega_r$ has law $\Pb_{\beta,r}$, $\omega$ has law $\Pb_\beta$, and $\omega_r$ increases to $\omega$. We write $K_r$ for the cluster of the origin in $\omega_r$, so that $K_r\subset K$. Constants denoted by $C$ and $c$ depend only on $d$, the norm, $J$ and the parameters named, and may change from line to line.
+
+\leavevmode\hypertarget{def:known}{}\phantomsection\label{par:known}%
+Three facts from the literature are used. First, for all $\alpha>0$ and $r\ge1$,
+\begin{equation}\label{e:known}
+\sum_{x\in B_r}\tau(0,x)\le C_0r^\alpha,\qquad\chi_r\ge c_0r^\alpha
+\end{equation}
+with $C_0<\infty$ and $c_0>0$ \cite[(II.1.6) and (II.2.2)]{Hu2}; the first bound is trivial when $\alpha\ge d$. Second, if $\alpha<d$, then by \cite[Theorem 1.1]{Hut}, for $\beta\le\bc$ and $n\ge1$,
+\begin{equation}\label{e:tail}
+\Pb_\beta(\abs K\ge n)\le Cn^{-(d-\alpha)/(2d+\alpha)},
+\end{equation}
+and there is no infinite cluster at $\bc$ \cite{Ber}. Third, each cut-off model at $\bc$ is subcritical: for every finite $r$ there are $C_r$ and $c_r>0$ with
+\begin{equation}\label{e:subcrit}
+\tau_r(0,x)\le C_r\,e^{-c_r\nrm x}.
+\end{equation}
+Indeed $J_r=J-J(r)\le(1-\eta_r)J$ on the distances that occur, for some $\eta_r>0$, so that $\omega_r$ at $\bc$ is dominated by the model with kernel $J$ at $(1-\eta_r)\bc$; it follows that $\bc$ lies strictly below the critical value of the finite-range kernel $J_r$, and \eqref{e:subcrit} is the exponential decay of subcritical finite-range percolation \cite{AB,DCT}.
+
+\section{The equivalences}\label{s:equiv}
+
+\leavevmode\hypertarget{def:ineq}{}\phantomsection\label{par:ineq}%
+We start from a differential inequality. Let $V\subset\Z^d$ be a finite box and let $\tau^V_r(x,y)$ be the probability that $x$ and $y$ are joined in $\omega_r$ at $\beta=\bc$ by a path inside $V$. It is a function of the finitely many numbers $J_r(\nrm e)$, hence absolutely continuous in $r$. By Russo's formula, its derivative is the sum over edges $e$ inside $V$ of length at most $r$ of $\bc\abs{J'(r)}$ times the probability that $e$ is closed and pivotal. In that event, for one of the two orientations $(v,w)$ of $e$, the events $x\lr v$ and $w\lr y$ occur disjointly, so the van den Berg--Kesten (BK) inequality \cite{BK} gives, for almost every $r$,
+\begin{equation}\label{e:russo}
+\partial_r\tau^V_r(x,y)\le\bc\abs{J'(r)}\sum_{\substack{v,w\in V\\0<\nrm{v-w}\le r}}\tau^V_r(x,v)\,\tau^V_r(w,y).
+\end{equation}
+
+\leavevmode\hypertarget{def:barrier}{}\phantomsection\label{par:barrier}%
+\begin{lemma}\label{l:barrier}
+Let $\gamma\ge1$. Suppose that $\chi_r\le C_1r^\alpha$ for all $r\ge1$, and that for every $\varepsilon>0$ there is $B$ with $\mu_r(\{x:\nrm x>Br^\gamma\})\le\varepsilon$ for all $r\ge1$. Then there are $a>0$ and $C$ with
+\[
+\sum_x\tau_r(0,x)\,e^{a\nrm x/r^\gamma}\le Cr^\alpha\qquad(r\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\in V$ put $z_{xy}=a\nrm{x-y}/r^\gamma$,
+\[
+F_x(r)=r^{-\alpha}\sum_{y\in V}e^{z_{xy}}\tau^V_r(x,y),\qquad F(r)=\max_{x\in V}F_x(r),
+\]
+where $a\in(0,1]$ is chosen below. If $\nrm{v-w}\le r$ then $z_{xy}\le z_{xv}+a+z_{wy}$, because $\gamma\ge1$ and $r\ge1$. Inserting \eqref{e:russo}, summing first over $y$, then over $w$ with $\nrm{v-w}\le r$, then over $v$, and using $\abs{B_r}\le C_Br^d$, we get
+\[
+r^{-\alpha}\sum_ye^{z_{xy}}\,r\,\partial_r\tau^V_r(x,y)\le e\,\bc\,r^{1-\alpha}\abs{J'(r)}\,C_Br^d\,\big(r^\alpha F(r)\big)^2=e\,\bc C_B(1+\delta_r)F(r)^2.
+\]
+Fix $r_0\ge1$ with $\abs{\delta_r}\le1$ for $r\ge r_0$ and put $G=2e\bc C_B$. Differentiating also the factor $r^{-\alpha}$ and the weights,
+\begin{equation}\label{e:barrier}
+r\,\partial_rF_x\le-\alpha F_x+G\,F^2-\gamma\,r^{-\alpha}\sum_{y\in V}z_{xy}e^{z_{xy}}\tau^V_r(x,y)\qquad(\text{a.e. }r\ge r_0).
+\end{equation}
+
+Now fix the constants: $C=\max\{C_1,1\}$; $L=16GC+1$; $B\ge1$ with $\mu_r(\{x:\nrm x>Br^\gamma\})\le e^{-L}$ for all $r\ge1$; and $a$ with $e^{aB}\le2$, small enough that $F(r_0)\le2C$. The last choice is possible uniformly in $V$, since $F(r_0)\le r_0^{-\alpha}\sum_y\tau_{r_0}(0,y)e^{a\nrm y/r_0^\gamma}$, which by \eqref{e:subcrit} is finite for small $a$ and tends to $r_0^{-\alpha}\chi_{r_0}\le C$ as $a\to0$.
+
+In the row of $x$, consider the points with $z_{xy}\le L$. Those with $\nrm{x-y}\le Br^\gamma$ have $e^{z_{xy}}\le2$ and contribute at most $2\chi_r$ to $\sum_ye^{z_{xy}}\tau^V_r(x,y)$; the others have $e^{z_{xy}}\le e^L$, and by translation invariance their total two-point function is at most $\chi_r\,\mu_r(\{\nrm x>Br^\gamma\})\le\chi_re^{-L}$. So these points contribute at most $3Cr^\alpha$, and therefore the last sum in \eqref{e:barrier}, with its factor $r^{-\alpha}$, is at least $L\,(F_x-3C)$.
+
+Suppose that $F$ reaches $4C$ (see Figure~\ref{f:barrier}) and let $r_1>r_0$ be the first time it does, with $F_x(r_1)=4C$. At $r_1$ the right side of \eqref{e:barrier} is at most $-4\alpha C+16GC^2-\gamma LC<0$. By continuity of $F_x$ and $F$, and since the sum in \eqref{e:barrier} is continuous in $r$, the same bound with a negative right side holds on an interval $(r_1-\eta,r_1]$, so that $F_x$ is decreasing there and $F_x(r_1-\eta/2)>4C$, against the choice of $r_1$. Hence $F<4C$ on $[r_0,\infty)$. Letting $V$ increase to $\Z^d$ gives the claim for $r\ge r_0$. For $r\in[1,r_0]$ we have $\tau_r\le\tau_{r_0}$ and $e^{a\nrm x/r^\gamma}\le e^{a\nrm x}$, so the claim follows from \eqref{e:subcrit} after decreasing $a$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (0,0) -- (9.6,0) node[right] {$\log r$};
+\draw[->] (0,0) -- (0,4.5) node[above] {$F$};
+\draw (-0.1,1.5) -- (0.1,1.5) node[left=4pt] {$2C$};
+\draw[dashed] (0,3.3) -- (9.2,3.3);
+\node[left] at (-0.05,3.3) {$4C$};
+\draw (1,-0.1) -- (1,0.1) node[below=5pt] {$\log r_0$};
+\draw[thick] plot[smooth] coordinates {(1,1.15) (2,1.7) (3,1.45) (4,2.35) (5,2.95) (6,2.55) (7,2.9) (8,2.2) (9,2.45)};
+\fill (1,1.15) circle (1.6pt);
+\foreach \x in {2,3.5,5,6.5,8} \draw[->] (\x,3.3) -- (\x+0.35,2.95);
+\end{tikzpicture}
+\caption{The barrier in the proof of Lemma~\ref{l:barrier}. The largest weighted row $F$ starts below $2C$ at $r_0$. At the level $4C$ every row that attains it has a negative derivative (arrows), so $F$ cannot reach this level.}
+\label{f:barrier}
+\end{figure}
+
+\leavevmode\hypertarget{def:boundary}{}\phantomsection\label{par:boundary}%
+\begin{lemma}\label{l:boundary}
+Condition \textup{(4)} of Theorem~\ref{t:equiv} implies that $\chi_r\le C_1r^\alpha$ for all $r\ge1$, and that $\alpha<d$.
+\end{lemma}
+
+\begin{proof}
+Take $B$ for $\varepsilon=1/2$. Then $\chi_r\le2\sum_{x\in B_{Br}}\tau_r(0,x)\le2\sum_{x\in B_{Br}}\tau(0,x)$, and the first bound follows from \eqref{e:known}. If $\alpha>d$, this contradicts $\chi_r\ge c_0r^\alpha$, because $\chi_r\le2\abs{B_{Br}}$ is of order at most $r^d$. It remains to exclude $\alpha=d$.
+
+We first show that there is no infinite cluster at $\bc$. Let $\mathcal F_r$ be generated by the points $s\le r$ of all the Poisson processes, and let
+\[
+q(r)=\bc\sum_{z\ne0}\big(J-J_r\big)(\nrm z),
+\]
+which is of order $r^{-\alpha}$. Given $\mathcal F_r$, the probability that no edge with an endpoint in $K_r$ receives a point after $r$ is at least $e^{-q(r)\abs{K_r}}$. On this event $K=K_r$, which is finite. Hence $\Pb_{\bc}(\abs K<\infty\mid\mathcal F_r)\ge e^{-q(r)\abs{K_r}}$. By martingale convergence the left side tends to $0$ almost surely on $\{\abs K=\infty\}$, so that $\abs{K_n}/n^\alpha\to\infty$ on this event, along integers $n$. If the event had positive probability, Fatou's lemma would give $\chi_n/n^\alpha\to\infty$, against the bound just proved.
+
+Now let $\alpha=d$. Since there is no infinite cluster, $\tau(0,x)\to0$ as $\nrm x\to\infty$, so that $\sum_{x\in B_{Br}}\tau(0,x)=o(r^d)$, and hence $\chi_r=o(r^d)$, against \eqref{e:known}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:equiv}]
+That (1) implies (2) is clear, and (2) implies (4) by Markov's inequality, the norms $\nrm\cdot$ and $\nrm\cdot_2$ being equivalent. If (4) holds, Lemma~\ref{l:boundary} gives $\alpha<d$ and $\chi_r\le C_1r^\alpha$, and Lemma~\ref{l:barrier} with $\gamma=1$, together with $\chi_r\ge c_0r^\alpha$, gives (5). Since $t^p\le C_{p,a}e^{at}$ for $t\ge0$, (5) implies (1). Under (CL), Lemma II.4.4 and Remark II.4.5 of \cite{Hu2} give (wCL), with the constant for each of $p=1,\dots,4$ and the largest of the four radii. Finally (wCL) with $p=1$ says that $\chi_r\le(1+\varepsilon)\,\chi_r\,\mu_r(B_{Br})$, which is (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:two}]
+\leavevmode\hypertarget{def:prooftwo}{}\phantomsection\label{par:prooftwo}%
+Let $r_0\ge1$ be such that $\abs{\delta_u}\le1$ for $u\ge r_0$. By Theorem~\ref{t:equiv} we have $\alpha<d$, and there are $a\in(0,1]$ and $C_2$ with $\sum_y\tau_u(0,y)e^{a\nrm y/u}\le C_2u^\alpha$ for all $u\ge1$. Fix $x,y$ in a box $V$ and put $\varrho=\nrm{x-y}$. If $\nrm{v-w}\le u$ and $u\ge1$, then $e^{a\varrho/u}\le e^ae^{a\nrm{x-v}/u}e^{a\nrm{w-y}/u}$. Multiplying \eqref{e:russo} at cut-off $u$ by $e^{a\varrho/u}$ and summing over all $v$ and all $w$ separately gives, for almost every $u\ge r_0$,
+\[
+\partial_u\tau^V_u(x,y)\le 2e\bc\,C_2^2\,u^{-d-\alpha-1}\,u^{2\alpha}\,e^{-a\varrho/u}=C\,u^{\alpha-d-1}e^{-a\varrho/u}.
+\]
+For $r\ge r_0$ we integrate over $[r_0,r]$, use $e^{-a\varrho/u}\le e^{-a\varrho/(2r)}e^{-a\varrho/(2u)}$, and
+\[
+\int_0^\infty u^{\alpha-d-1}e^{-a\varrho/(2u)}\,du=\varrho^{\alpha-d}\int_0^\infty v^{d-\alpha-1}e^{-av/2}\,dv,
+\]
+which is finite because $\alpha<d$. This gives $\tau^V_r(x,y)\le\tau_{r_0}(x,y)+C\varrho^{\alpha-d}e^{-a\varrho/(2r)}$. By \eqref{e:subcrit} the first term is at most $C\varrho^{\alpha-d}e^{-c\varrho}$ with a smaller $c$, and $e^{-c\varrho}\le e^{-c\varrho/r}$. Let $V$ increase to $\Z^d$. For $1\le r<r_0$ the bound follows from $\tau_r\le\tau_{r_0}$.
+\end{proof}
+
+\section{The one-arm probability}\label{s:arm}
+
+\leavevmode\hypertarget{def:arm}{}\phantomsection\label{par:arm}%
+For a cut-off $s$ let $M_{\beta,s}(t)=\E_{\beta,s}[1-e^{-t\abs K}]$, let $p_{\beta,s}(\Delta)=\Pb_{\beta,s}(\max_{x\in K}\nrm x>\Delta)$, and let $q_\beta(s)=\beta\sum_{z\ne0}(J-J_s)(\nrm z)$. By \eqref{e:kernel} and $\abs{B_r}\sim r^d$,
+\begin{equation}\label{e:hq}
+h_\beta(R)\sim\frac{\beta d}{\alpha(d+\alpha)}R^{-\alpha},\qquad q_\beta(s)=h_\beta(s)+\beta\,(\abs{B_s}-1)\,J(s)\sim\frac{\beta}{\alpha}s^{-\alpha}.
+\end{equation}
+
+\leavevmode\hypertarget{def:compare}{}\phantomsection\label{par:compare}%
+\begin{lemma}\label{l:compare}
+Let $\beta\le\bc$, $t>0$ and $s\ge1$, and write $q=q_\beta(s)$. Then
+\begin{equation}\label{e:c1}
+0\le M_\beta(t)-M_{\beta,s}(t)\le\frac qt\,M_{\beta,s}(t)\,M_\beta(t).
+\end{equation}
+If moreover $0<\Delta<R/3$ and $s<R-2\Delta$, and $p=p_{\beta,s}(\Delta)$, then
+\begin{equation}\label{e:c2}
+M_{\beta,s}(h_\beta(R+\Delta))-p\le\pi_\beta(R)\le p+M_{\beta,s}\big(h_\beta(R-2\Delta)+q\,\pi_\beta(\Delta)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $S=K_s$. Given $S$, every edge from $S$ to its complement is closed in $\omega_s$, and it is open in $\omega$ exactly if its process has a point after $s$. The configuration outside $S$ and these later points are independent of $S$.
+
+For \eqref{e:c1}, mark each vertex independently with probability $1-e^{-t}$, so that $M_\beta(t)$ is the probability that $K$ has a marked vertex. If $K$ has one and $S$ has none, then a path from the origin to a marked vertex leaves $S$ for the last time through an edge $\{v,w\}$, $v\in S$, which opens after $s$, and then joins $w$ to a marked vertex outside $S$. The expected number of such edges is at most $q\abs S$, and the connection from $w$ outside $S$ has probability at most $M_\beta(t)$. Hence $M_\beta(t)-M_{\beta,s}(t)\le qM_\beta(t)\,\E_{\beta,s}[\abs S e^{-t\abs S}]$, and $ue^{-u}\le1-e^{-u}$ finishes the proof.
+
+For the lower bound in \eqref{e:c2}, suppose that $S\subset B_\Delta$. An edge from $S$ of length larger than $R+\Delta$ ends outside $B_R$, and it is absent from $\omega_s$ because $s<R+\Delta$. Given $S$, the probability that at least one such edge is open in $\omega$ is $1-e^{-h_\beta(R+\Delta)\abs S}$. Therefore $\pi_\beta(R)\ge M_{\beta,s}(h_\beta(R+\Delta))-p$.
+
+For the upper bound (Figure~\ref{f:arm}), suppose that $S\subset B_\Delta$ and that $K$ reaches beyond $R$. A path to such a point leaves $S$ for the last time through an edge $\{v,w\}$ opening after $s$, and continues outside $S$. Either $\nrm{v-w}>R-2\Delta$, or $\nrm w\le R-\Delta$, and then $w$ is joined outside $S$ to a point at distance larger than $\Delta$ from $w$. Call an edge good if it has a later point and one of the two alternatives holds. Given $S$ and the configuration outside $S$, the probability that there is a good edge is at most $1-e^{-\Lambda}$, where $\Lambda$ is the sum of $\beta(J-J_s)(\nrm{v-w})$ over the pairs $v\in S$, $w\notin S$ satisfying one of the alternatives, and by concavity of $u\mapsto1-e^{-u}$ given $S$ alone it is at most $1-e^{-\E[\Lambda\mid S]}$. Here $\E[\Lambda\mid S]\le\abs S\,(h_\beta(R-2\Delta)+q\,\pi_\beta(\Delta))$, by translation invariance.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.82]
+\draw (0,0) circle (4);
+\draw[dashed] (0,0) circle (1.1);
+\draw[dotted] (0,0) circle (2.9);
+\fill (0,0) circle (1.6pt) node[below] {$0$};
+\draw[thick] (0,0) -- (0.3,0.35) -- (0.1,0.7) -- (0.6,0.55);
+\draw[thick] (0,0) -- (-0.45,0.1) -- (-0.6,-0.45) -- (-0.2,-0.75);
+\draw[thick] (0.3,0.35) -- (0.75,0.05);
+\fill (0.6,0.55) circle (1.6pt) node[right] {$v$};
+\draw (0.6,0.55) -- (2.9,3.25);
+\fill (2.9,3.25) circle (1.6pt) node[right] {$w$};
+\fill (-0.6,-0.45) circle (1.6pt) node[left] {$v'$};
+\draw (-0.6,-0.45) -- (-1.8,-1.5);
+\fill (-1.8,-1.5) circle (1.6pt) node[above left] {$w'$};
+\draw[thick] (-1.8,-1.5) -- (-2.2,-2.1) -- (-2.0,-2.6) -- (-2.55,-2.9) -- (-2.5,-3.35) -- (-3.0,-3.45);
+\fill (-3.0,-3.45) circle (1.6pt) node[left] {$x$};
+\node at (1.5,-0.35) {$S$};
+\draw[->] (1.3,-0.3) -- (0.65,-0.05);
+\end{tikzpicture}
+\caption{The two ways for the cluster to reach beyond distance $R$ in the upper bound of Lemma~\ref{l:compare}, when the cut-off cluster $S$ (thick, at the centre) lies in the ball of radius $\Delta$ (dashed circle). The thin edges open after the cut-off $s$. Either such an edge $\{v,w\}$ is longer than $R-2\Delta$, or it is shorter, ends at a point $w'$ with $\nrm{w'}\le R-\Delta$ (dotted circle), and $w'$ is joined outside $S$ to a point $x$ with $\nrm x>R$, at distance more than $\Delta$ from $w'$.}
+\label{f:arm}
+\end{figure}
+
+\leavevmode\hypertarget{def:criterion}{}\phantomsection\label{par:criterion}%
+\begin{lemma}\label{l:criterion}
+Suppose that there is $s=s(R)$ with $1\le s=o(R)$ such that, with $\Delta=R/\log R$,
+\begin{align*}
+\text{(A)}\quad&p_{\bc,s}(\Delta)=o(R^{-\alpha}),\qquad\text{(B)}\quad q_{\bc}(s)\,\pi_{\bc}(\Delta)=o(R^{-\alpha}),\\
+\text{(C)}\quad&R^\alpha q_{\bc}(s)\,M_{\bc}(h_{\bc}(R))\to0.
+\end{align*}
+Then \eqref{e:arm} holds uniformly in $\beta\in[\beta_0,\bc]$.
+\end{lemma}
+
+\begin{proof}
+All quantities below increase with $\beta$, and $h_\beta=\beta h_1$. Since $M_\beta$ is concave with $M_\beta(0)=0$, the ratio $M_\beta(ut)/M_\beta(t)$ lies between $\min\{1,u\}$ and $\max\{1,u\}$. In particular $M_\beta(h_\beta(R\pm2\Delta))\sim M_\beta(h_\beta(R))$. Also $\abs K\ge1$, so $M_\beta(h_\beta(R))\ge1-e^{-h_{\beta_0}(R)}$, which is of order at least $R^{-\alpha}$; hence $p_{\beta,s}(\Delta)=o(M_\beta(h_\beta(R)))$ by (A).
+
+Lower bound: by \eqref{e:c1}, $M_{\beta,s}(t)\ge M_\beta(t)\,(1-q_\beta(s)M_\beta(t)/t)$. With $t=h_\beta(R+\Delta)$ the factor in brackets tends to $1$ by (C) and \eqref{e:hq}. Now use the lower bound in \eqref{e:c2}.
+
+Upper bound: by (B), $q_\beta(s)\pi_\beta(\Delta)=o(h_\beta(R))$. In \eqref{e:c2} replace $M_{\beta,s}$ by $M_\beta$, which is larger, and use the ratio bound above.
+\end{proof}
+
+\leavevmode\hypertarget{def:second}{}\phantomsection\label{par:second}%
+\begin{lemma}\label{l:second}
+Under \textup{(HD)}, for every $\varepsilon>0$,
+\[
+U_r=\sum_x\tau_r(0,x)\,\nrm x_2^2\le C_\varepsilon\,r^{\max\{2\alpha,\alpha+2\}+\varepsilon}\qquad(r\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:subcrit}, $U_r$ is finite. Under (HD), $\chi_r\sim(\alpha/\bc)r^\alpha$ \cite[Theorem I.1.6]{Hu1}. Apply \eqref{e:russo} with $x=0$, multiply by $\nrm y_2^2$, sum over $y\in V$, and bound $\tau^V_r$ by $\tau_r$. Writing $y=v+(w-v)+(y-w)$ and using that the three sums are over sets symmetric under $z\mapsto-z$, the mixed terms cancel, and
+\[
+\partial_r\sum_{y\in V}\tau^V_r(0,y)\nrm y_2^2\le\bc\abs{J'(r)}\Big(2\,(\abs{B_r}-1)\,\chi_r\,U_r+\chi_r^2\sum_{z\in B_r}\nrm z_2^2\Big).
+\]
+The right side is at most $(2\alpha+\varepsilon)\,U_r/r+Cr^{\alpha+1}$ for $r$ large. Integrate and let $V$ increase to $\Z^d$; Gronwall's inequality gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:arm}]
+\leavevmode\hypertarget{def:proofcl}{}\phantomsection\label{par:proofcl}%
+Suppose first that (CL) holds, and take $s=R/(\log R)^3$. By Theorem~\ref{t:equiv}, $\alpha<d$, and there is $a>0$ with $\sum_x\tau_s(0,x)e^{a\nrm x/s}\le Cs^\alpha$. Hence $p_{\bc,s}(\Delta)\le Cs^\alpha e^{-a(\log R)^2}$, which gives (A). Next $q_{\bc}(s)\le CR^{-\alpha}(\log R)^{3\alpha}$, and by \eqref{e:tail} $M_{\bc}(t)\le Ct^\theta$ with $\theta=(d-\alpha)/(2d+\alpha)$. This gives (C). For (B) let $U$ be large and $\sigma=U/(\log U)^3$. If the cluster reaches beyond $U$ then either $K_\sigma$ does, or some edge with an endpoint in $K_\sigma$ is open in $\omega$ and not in $\omega_\sigma$, so
+\[
+\pi_{\bc}(U)\le p_{\bc,\sigma}(U)+M_{\bc}(q_{\bc}(\sigma)),
+\]
+which is at most a negative power of $U$. Hence $\pi_{\bc}(\Delta)(\log R)^{3\alpha}\to0$, and (B) holds.
+
+\leavevmode\hypertarget{def:proofhd}{}\phantomsection\label{par:proofhd}%
+Suppose now that (HD) holds and $\alpha<4$. Choose $b$ and $\gamma$ with
+\[
+\frac\alpha2<b<\min\{\alpha,2\},\qquad\max\Big\{1,\frac\alpha2\Big\}<\gamma<\frac\alpha b,
+\]
+and take $s=R^{b/\alpha}$. By \cite[Theorem I.1.6]{Hu1}, $\chi_r\le Cr^\alpha$ and $M_{\bc}(t)\le Ct^{1/2}$. By Lemma~\ref{l:second} and Markov's inequality,
+\[
+\mu_r(\{\nrm x>Br^\gamma\})\le\frac{CU_r}{\chi_rB^2r^{2\gamma}}\le\frac{C}{B^2}\,r^{\max\{\alpha,2\}+\varepsilon-2\gamma},
+\]
+and the exponent is negative for small $\varepsilon$. So Lemma~\ref{l:barrier} applies, and $p_{\bc,s}(\Delta)\le Cs^\alpha e^{-a\Delta/s^\gamma}$. Since $\Delta/s^\gamma=R^{1-b\gamma/\alpha}/\log R$ grows like a power of $R$, (A) holds. Here $q_{\bc}(s)\le CR^{-b}$, so $R^\alpha q_{\bc}(s)M_{\bc}(h_{\bc}(R))\le CR^{\alpha/2-b}$, which is (C). Finally, by the upper bound in \eqref{e:c2} and $M_{\bc,s}\le M_{\bc}$,
+\[
+\pi_{\bc}(R)\le p_{\bc,s}(\Delta)+C\big(R^{-\alpha}+R^{-b}\,\pi_{\bc}(R/\log R)\big)^{1/2}.
+\]
+If $\pi_{\bc}(U)\le U^{-u+o(1)}$, the right side is at most $R^{-\min\{\alpha,\,b+u\}/2+o(1)}$. Starting from $u=0$ and iterating $u\mapsto\min\{\alpha/2,(b+u)/2\}$ we reach $u=\alpha/2$ after finitely many steps, because $b>\alpha/2$. Then $q_{\bc}(s)\,\pi_{\bc}(\Delta)\le R^{-b-\alpha/2+o(1)}=o(R^{-\alpha})$, which is (B).
+
+\leavevmode\hypertarget{def:edges}{}\phantomsection\label{par:edges}%
+Thus (A)--(C) hold in both cases, and Lemma~\ref{l:criterion} gives \eqref{e:arm}. It remains to treat the edges of $K$. Let $K'$ be the cluster of the origin after all edges longer than $R$ are removed. The set $K'$ is independent of these edges, and $K$ contains an open one exactly if an open one is incident to $K'$. Since $K'\subset K$, the probability of this is at most $\E_\beta[1-e^{-h_\beta(R)\abs{K'}}]\le M_\beta(h_\beta(R))$. The edges used for the lower bound in \eqref{e:c2} have length larger than $R+\Delta$, so the same probability is at least $M_{\beta,s}(h_\beta(R+\Delta))-p_{\beta,s}(\Delta)$, which is $(1+o(1))\,M_\beta(h_\beta(R))$ by the proof of Lemma~\ref{l:criterion}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:arm}]
+\leavevmode\hypertarget{def:proofcor}{}\phantomsection\label{par:proofcor}%
+We have $M_{\bc}(t)=\int_0^\infty e^{-v}\,\Pb_{\bc}(\abs K>v/t)\,dv$ and $h_{\bc}(R)\sim HR^{-\alpha}$ with $H=\bc d/(\alpha(d+\alpha))$. In case (1), $\Pb_{\bc}(\abs K\ge n)$ is of order $n^{-\theta}$ with $\theta=(d-\alpha)/(d+\alpha)<1$ \cite[Theorem II.1.10]{Hu2}, so $M_{\bc}(t)$ is of order $t^\theta$. In case (2), (CL) holds by \cite[Corollary II.1.4]{Hu2} and \cite{Hu3}, since $\alpha=d/3<2$, and dominated convergence gives $M_{\bc}(t)\sim c_1\sqrt{\pi t}\,(\log(1/t))^{1/4}$. In case (3), \cite[Theorem I.1.6]{Hu1} gives $\Pb_{\bc}(\abs K\ge n)\sim(\alpha/\bc)\sqrt{2/(\pi A)}\,n^{-1/2}$, so $M_{\bc}(t)\sim(\alpha/\bc)\sqrt{2t/A}$. Insert $t=h_{\bc}(R)$ into Theorem~\ref{t:arm}.
+\end{proof}
+
+\section{Open problems}\label{s:open}
+
+\begin{enumerate}
+\item What are the critical one-arm asymptotics for $\alpha\ge4$ in high dimensions? For $\alpha>4$ paths made of short edges dominate \cite{Hul}. Our argument needs an exponent $b$ with $\alpha/2<b<2$ and has nothing to say from $\alpha=4$ on, where both mechanisms should contribute.
+\item Under \textup{(CL)} one has $c\nrm{x-y}^{\alpha-d}\le\tau(x,y)\le C\nrm{x-y}^{\alpha-d}$ \cite[Theorem II.1.7]{Hu2}. For $\alpha<d$, do these two bounds imply \textup{(CL)}? The upper bound alone should not suffice, since for spread-out models in high dimensions with $\alpha>2$ the two-point function is of the smaller order $\nrm{x-y}^{2-d}$ \cite{CS}. Bounds at $r=\infty$ control $\tau_r$ only from above, and we do not know how to deduce from them that $\tau_r$ keeps a fixed share of its mass within distance of order $r$, which is what Lemma~\ref{l:barrier} needs.
+\item Does the validity of \textup{(CL)} depend only on $d$ and $\alpha$, and is the set of such $\alpha$ an interval for each $d$? Hutchcroft states that this is open \cite[Section II.1]{Hu2}. The equivalences above are for one kernel at a time and give no comparison between kernels.
+\item For $d<3\alpha$, is $R^{\alpha(d-\alpha)/(d+\alpha)}\pi_{\bc}(R)$ convergent under \textup{(CL)}? By Theorem~\ref{t:arm} this is a question about the volume tail alone, where only the order is known. Our argument transfers whatever is known about the volume to the one-arm probability and gives nothing new about the volume.
+\item Do the equivalences of Theorem~\ref{t:equiv} hold for the random cluster model with $q>1$, or for the Ising model? The proof of Lemma~\ref{l:barrier} rests on the BK inequality, which is not available there.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source file and the compiled paper are at \url{https://github.com/yspennstate/long-range-percolation-regime}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed Theorems~\ref{t:equiv}, \ref{t:two} and~\ref{t:arm}, proved them and wrote out the proofs. A Claude Sonnet 5.6 (Anthropic) agent checked the proofs of Theorems~\ref{t:equiv} and~\ref{t:arm} and searched the literature. A second Claude Sonnet 5.6 agent checked the proofs again, including that of Theorem~\ref{t:two}, compared the statements with Hutchcroft's papers and wrote the paper with its open problems. A third Claude Sonnet 5.6 agent, separate from the writer, checked the final text. The last sentence of Theorem~\ref{t:arm}, on the edges of the cluster, and its proof are due to the second and third of these agents.
+
+The problem of characterising the effectively long-range regime was posed by Hutchcroft~\cite{Hu2,HuS}, whose papers supply the estimates on which the proofs rest, and the order of the one-arm probability in high dimensions is due to Hulshof~\cite{Hul}. We have not found Theorem~\ref{t:equiv} or the asymptotic formula of Theorem~\ref{t:arm} in the literature. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AB} \raggedright M.~Aizenman and D.~J.~Barsky, \emph{Sharpness of the phase transition in percolation models}, Comm. Math. Phys. \textbf{108} (1987), 489--526. \url{https://doi.org/10.1007/BF01212322}
+\bibitem{BB} \raggedright J.~B\"aumler and N.~Berger, \emph{Isoperimetric lower bounds for critical exponents for long-range percolation}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 721--730. \url{https://doi.org/10.1214/22-AIHP1342}, \url{https://arxiv.org/abs/2204.12410}
+\bibitem{Ber} \raggedright N.~Berger, \emph{Transience, recurrence and critical behavior for long-range percolation}, Comm. Math. Phys. \textbf{226} (2002), 531--558. \url{https://doi.org/10.1007/s002200200617}, \url{https://arxiv.org/abs/math/0110296}
+\bibitem{BK} \raggedright J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569. \url{https://doi.org/10.2307/3213860}
+\bibitem{CS} \raggedright L.-C.~Chen and A.~Sakai, \emph{Critical two-point functions for long-range statistical-mechanical models in high dimensions}, Ann. Probab. \textbf{43} (2015), 639--681. \url{https://doi.org/10.1214/13-AOP843}, \url{https://arxiv.org/abs/1204.1180}
+\bibitem{DCT} \raggedright H.~Duminil-Copin and V.~Tassion, \emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}, Comm. Math. Phys. \textbf{343} (2016), 725--745. \url{https://doi.org/10.1007/s00220-015-2480-z}, \url{https://arxiv.org/abs/1502.03050}
+\bibitem{HHS} \raggedright M.~Heydenreich, R.~van der Hofstad and A.~Sakai, \emph{Mean-field behavior for long- and finite range Ising model, percolation and self-avoiding walk}, J. Stat. Phys. \textbf{132} (2008), 1001--1049. \url{https://doi.org/10.1007/s10955-008-9580-5}, \url{https://arxiv.org/abs/0712.0312}
+\bibitem{Hul} \raggedright T.~Hulshof, \emph{The one-arm exponent for mean-field long-range percolation}, Electron. J. Probab. \textbf{20} (2015). \url{https://doi.org/10.1214/EJP.v20-3935}, \url{https://arxiv.org/abs/1411.3020}
+\bibitem{Hut} \raggedright T.~Hutchcroft, \emph{Power-law bounds for critical long-range percolation below the upper-critical dimension}, Probab. Theory Related Fields \textbf{181} (2021), 533--570. \url{https://doi.org/10.1007/s00440-021-01043-7}, \url{https://arxiv.org/abs/2008.11197}
+\bibitem{Hut25} \raggedright T.~Hutchcroft, \emph{Pointwise two-point function estimates and a non-perturbative proof of mean-field critical behaviour for long-range percolation}, Probab. Theory Related Fields \textbf{195} (2025), 347--367. \url{https://doi.org/10.1007/s00440-025-01410-8}, \url{https://arxiv.org/abs/2404.07276}
+\bibitem{Hu1} \raggedright T.~Hutchcroft, \emph{Critical long-range percolation I: High effective dimension}, 2025. \url{https://arxiv.org/abs/2508.18807}
+\bibitem{Hu2} \raggedright T.~Hutchcroft, \emph{Critical long-range percolation II: Low effective dimension}, 2025. \url{https://arxiv.org/abs/2508.18808}
+\bibitem{Hu3} \raggedright T.~Hutchcroft, \emph{Critical long-range percolation III: The upper critical dimension}, 2025. \url{https://arxiv.org/abs/2508.18809}
+\bibitem{HuS} \raggedright T.~Hutchcroft, \emph{Dimension dependence of critical phenomena in long-range percolation}, in Proceedings of the International Congress of Mathematicians 2026, Vol.~5, SIAM, 2026, 462--482. \url{https://doi.org/10.1137/25M180679X}, \url{https://arxiv.org/abs/2510.03951} (theorem numbers as in the arXiv version).
+\bibitem{KN} \raggedright G.~Kozma and A.~Nachmias, \emph{Arm exponents in high dimensional percolation}, J. Amer. Math. Soc. \textbf{24} (2011). \url{https://doi.org/10.1090/S0894-0347-2010-00684-4}, \url{https://arxiv.org/abs/0911.0871}
+\bibitem{NS} \raggedright C.~M.~Newman and L.~S.~Schulman, \emph{One dimensional $1/\abs{j-i}^s$ percolation models: the existence of a transition for $s\le2$}, Comm. Math. Phys. \textbf{104} (1986), 547--571. \url{https://doi.org/10.1007/BF01211064}
+\bibitem{Sak} \raggedright J.~Sak, \emph{Recursion relations and fixed points for ferromagnets with long-range interactions}, Phys. Rev. B \textbf{8} (1973), 281--285. \url{https://doi.org/10.1103/PhysRevB.8.281}
+\bibitem{Sch} \raggedright L.~S.~Schulman, \emph{Long range percolation in one dimension}, J. Phys. A \textbf{16} (1983), L639--L641. \url{https://doi.org/10.1088/0305-4470/16/17/001}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$d$, $\nrm\cdot$, $B_r$, $x$, $y$, $\alpha$, $J$, $\delta_u$, $u_0$, $\beta$, $\bc$, $K$, $\Pb_\beta$, $\E_\beta$ & dimension; norm; lattice ball; lattice points; decay exponent; kernel; its error term and threshold; density; critical value; cluster of the origin; law and expectation & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$J_r$, $\Pb_{\beta,r}$, $\E_{\beta,r}$, $x\lr y$, $\tau$, $\tau_r$, $\chi_r$, $\mu_r$ & cut-off kernel, law and expectation; $x$ and $y$ joined by an open path; critical two-point functions; mean cluster size; law of a point of the cluster & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$\xi_p$, $\nrm\cdot_2$, $C_p$, (CL), (CL$_p$), (wCL), $B$, $\varepsilon$ & correlation length of order $p$; Euclidean norm; constant; the three correlation length conditions; radius factor; error & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:CL]{(\ref*{e:CL})}\\
+$\pi_\beta(R)$, $M_\beta(t)$, $h_\beta(R)$, (HD), $R$, $\beta_0$, $A$, $c_1$ & one-arm probability; Laplace functional of the volume; rate of long edges; high-dimensional hypotheses; radius; lower end of densities; constants of the volume tails & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:onearm]{p.~\pageref*{par:onearm}}\\
+$\omega_r$, $\omega$, $K_r$, $C$, $c$ & coupled configurations; cut-off cluster; generic constants & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:coupling]{p.~\pageref*{par:coupling}}\\
+$C_0$, $c_0$, $C_r$, $c_r$, $\eta_r$ & constants of the known estimates & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:known]{p.~\pageref*{par:known}}\\
+$V$, $\tau^V_r$ & finite box; two-point function inside it & \hyperref[s:equiv]{\S\ref*{s:equiv}} & \hyperref[par:ineq]{p.~\pageref*{par:ineq}}\\
+$\gamma$, $C_1$, $z_{xy}$, $F_x$, $F$, $C_B$, $r_0$, $G$, $L$, $r_1$, $a$ & scale exponent; bound on $\chi_r r^{-\alpha}$; weights; weighted rows and their maximum; constants of the barrier argument; first crossing; exponential rate & \hyperref[s:equiv]{\S\ref*{s:equiv}} & \hyperref[par:barrier]{p.~\pageref*{par:barrier}}\\
+$\varrho$, $C_2$ & distance between $x$ and $y$; constant of the exponential moment bound & \hyperref[s:equiv]{\S\ref*{s:equiv}} & \hyperref[par:prooftwo]{p.~\pageref*{par:prooftwo}}\\
+$\mathcal F_r$, $q(r)$ & information up to cut-off $r$; rate of later edges at a vertex & \hyperref[s:equiv]{\S\ref*{s:equiv}} & \hyperref[par:boundary]{p.~\pageref*{par:boundary}}\\
+$s$, $M_{\beta,s}$, $p_{\beta,s}(\Delta)$, $q_\beta(s)$, $\Delta$ & smaller cut-off; its Laplace functional and arm probability; rate of later edges; auxiliary radius & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:arm]{p.~\pageref*{par:arm}}\\
+$S$, $\Lambda$, $v$, $w$ & cut-off cluster; mean number of good edges; ends of the last exit edge & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:compare]{p.~\pageref*{par:compare}}\\
+$U_r$, $C_\varepsilon$ & second moment of the displacement; constant & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:second]{p.~\pageref*{par:second}}\\
+$\theta$, $\sigma$, $U$ & volume tail exponent; second cut-off and its radius & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:proofcl]{p.~\pageref*{par:proofcl}}\\
+$b$, $u$ & exponent of the smaller cut-off; exponent in the iteration & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:proofhd]{p.~\pageref*{par:proofhd}}\\
+$K'$ & cluster of the origin without the edges longer than $R$ & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:edges]{p.~\pageref*{par:edges}}\\
+$H$, $\theta$ & constant in $h_{\bc}$; another volume tail exponent, used for the corollary only & \hyperref[s:arm]{\S\ref*{s:arm}} & \hyperref[par:proofcor]{p.~\pageref*{par:proofcor}}\\
+\end{longtable}\clearpage\endgroup
+\end{document}
